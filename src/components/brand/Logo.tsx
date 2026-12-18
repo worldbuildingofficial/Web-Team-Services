@@ -28,8 +28,9 @@ export function LogoMark({
       xmlns="http://www.w3.org/2000/svg"
       className={className}
       role="img"
-      aria-label="WEB TEAM SERVICES Geometric WT Emblem"
+      aria-label="Web Team Services Logo"
     >
+      <title>Web Team Services Logo</title>
       {/* T Horizontal Capstone Bar */}
       <path
         d="M7 9.5C7 8.67157 7.67157 8 8.5 8H39.5C40.3284 8 41 8.67157 41 9.5V12.5C41 13.0523 40.5523 13.5 40 13.5H26.75V28.2L24 33L21.25 28.2V13.5H8C7.44772 13.5 7 13.0523 7 12.5V9.5Z"

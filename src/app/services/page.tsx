@@ -9,11 +9,19 @@ import { COMPANY } from "@/lib/company";
 import { SERVICES, getServiceWhatsAppUrl } from "@/lib/services";
 
 export const metadata: Metadata = {
-  title: "Services — Software, Mobile Apps, Websites, SEO & AI Ads",
+  title: "Services — Website Development, E-Commerce, Apps & SEO in Ongole",
   description:
-    "Explore WEB TEAM SERVICES in Ongole, Andhra Pradesh: Software Development, Mobile App Development, Website Development, Digital Marketing, SEO, and AI Cinematic Ads.",
+    "Explore Web Team Services in Ongole, Andhra Pradesh: Website Development, E-Commerce Websites, Mobile App Building, WhatsApp Integration, Software Development, Digital Marketing, SEO Services & AI Cinematic Ads.",
   alternates: {
     canonical: "/services",
+  },
+  openGraph: {
+    title:
+      "Services | Web Team Services — Web Development, E-Commerce, Apps & SEO in Ongole",
+    description:
+      "Explore Web Team Services in Ongole, Andhra Pradesh: custom website development, e-commerce stores, mobile app building, WhatsApp integration, and SEO services.",
+    siteName: "Web Team Services",
+    url: "/services",
   },
 };
 
@@ -34,10 +42,12 @@ export default function ServicesPage() {
               {COMPANY.name}
             </span>
             <h1 className="font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-white">
-              OUR SERVICES
+              WEB TEAM SERVICES — OUR SERVICES
             </h1>
             <p className="text-lg sm:text-xl text-slate-200 leading-relaxed">
-              Comprehensive Digital Solutions for Modern Businesses.
+              Comprehensive website development, e-commerce websites, mobile app
+              building, WhatsApp integration, and SEO services in Ongole,
+              Andhra Pradesh.
             </p>
 
             {/* Quick Section Jump Navigation */}

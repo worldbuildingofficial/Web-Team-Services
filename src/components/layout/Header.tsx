@@ -40,7 +40,7 @@ export function Header() {
           <Link
             href="/"
             className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3978DB] rounded-lg"
-            aria-label="WEB TEAM SERVICES Home"
+            aria-label="Web Team Services Home"
           >
             <Logo theme={useLightHeaderText ? "dark" : "light"} size="md" />
           </Link>

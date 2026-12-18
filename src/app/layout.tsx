@@ -5,7 +5,11 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
 import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
-import { COMPANY, SEO_KEYWORDS } from "@/lib/company";
+import {
+  COMPANY,
+  SCHEMA_SERVICES_OFFERED,
+  SEO_KEYWORDS,
+} from "@/lib/company";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -19,15 +23,19 @@ const manrope = Manrope({
   display: "swap",
 });
 
+const DEFAULT_TITLE =
+  "Web Team Services | Web Development, E-Commerce, Apps & SEO in Ongole";
+const DEFAULT_DESCRIPTION =
+  "Web Team Services provides custom website development, e-commerce stores, mobile app building, WhatsApp integration, and SEO services in Ongole, Andhra Pradesh. Contact us at 9989173897.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(COMPANY.siteUrl),
   title: {
-    default: `${COMPANY.name} | Software Development & Digital Solutions in Ongole`,
-    template: `%s | ${COMPANY.name}`,
+    default: DEFAULT_TITLE,
+    template: "%s | Web Team Services",
   },
-  description:
-    "WEB TEAM SERVICES is an IT and digital technology company in Ongole, Andhra Pradesh, India offering software development, mobile apps, website development, digital marketing, SEO, and AI cinematic ads.",
-  keywords: [...SEO_KEYWORDS],
+  description: DEFAULT_DESCRIPTION,
+  keywords: SEO_KEYWORDS.join(", "),
   authors: [{ name: COMPANY.name }],
   creator: COMPANY.name,
   publisher: COMPANY.name,
@@ -35,16 +43,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     url: COMPANY.siteUrl,
-    siteName: COMPANY.name,
-    title: `${COMPANY.name} — ${COMPANY.tagline}`,
-    description:
-      "Software Development, Mobile App Development, Website Development, Digital Marketing, SEO Services, and AI Cinematic Ads in Ongole, Andhra Pradesh, India.",
+    siteName: "Web Team Services",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${COMPANY.name} — ${COMPANY.positioning}`,
-    description:
-      "Software Development, Mobile Applications, Website Development, Digital Marketing, SEO & AI Cinematic Ads.",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
   },
   alternates: {
     canonical: "/",
@@ -52,6 +58,12 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
 };
 
@@ -60,23 +72,69 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const baseUrl = COMPANY.siteUrl.replace(/\/$/, "");
+
+  const postalAddress = {
+    "@type": "PostalAddress",
+    streetAddress: COMPANY.streetAddress,
+    addressLocality: COMPANY.city,
+    addressRegion: COMPANY.state,
+    postalCode: COMPANY.postalCode,
+    addressCountry: "IN",
+  };
+
+  const offerCatalog = {
+    "@type": "OfferCatalog",
+    name: "Web Team Services Digital Solutions",
+    itemListElement: SCHEMA_SERVICES_OFFERED.map((serviceName) => ({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: serviceName,
+      },
+    })),
+  };
+
   const organizationJsonLd = {
     "@context": "https://schema.org",
-    "@type": ["Organization", "LocalBusiness"],
-    name: COMPANY.name,
-    description: `${COMPANY.category}. ${COMPANY.tagline}`,
-    url: COMPANY.siteUrl,
-    telephone: COMPANY.phoneDisplay,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: COMPANY.city,
-      addressRegion: COMPANY.state,
-      addressCountry: "IN",
+    "@type": "Organization",
+    "@id": `${baseUrl}/#organization`,
+    name: "Web Team Services",
+    alternateName: "WEBTEAMSERVICES",
+    description: DEFAULT_DESCRIPTION,
+    url: baseUrl,
+    logo: `${baseUrl}/brand/logo-light.svg`,
+    telephone: "+91-9989173897",
+    address: postalAddress,
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: "+91-9989173897",
+      contactType: "customer service",
+      areaServed: "IN",
+      availableLanguage: ["English", "Telugu"],
     },
-    areaServed: {
-      "@type": "Place",
-      name: COMPANY.location,
-    },
+    hasOfferCatalog: offerCatalog,
+    sameAs: [COMPANY.whatsappUrl],
+  };
+
+  const localBusinessJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": `${baseUrl}/#localbusiness`,
+    name: "Web Team Services",
+    alternateName: "WEBTEAMSERVICES",
+    description: DEFAULT_DESCRIPTION,
+    url: baseUrl,
+    image: `${baseUrl}/opengraph-image`,
+    telephone: "+91-9989173897",
+    address: postalAddress,
+    areaServed: [
+      { "@type": "City", name: "Ongole" },
+      { "@type": "AdministrativeArea", name: "Prakasam" },
+      { "@type": "State", name: "Andhra Pradesh" },
+      { "@type": "Country", name: "India" },
+    ],
+    hasOfferCatalog: offerCatalog,
     sameAs: [COMPANY.whatsappUrl],
   };
 
@@ -85,13 +143,21 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${manrope.variable} h-full`}
     >
-      <body className="min-h-full flex flex-col bg-white text-[#101B35] font-sans antialiased">
+      <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationJsonLd),
+            __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c"),
           }}
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(localBusinessJsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
+      </head>
+      <body className="min-h-full flex flex-col bg-white text-[#101B35] font-sans antialiased">
         <SmoothScrollProvider>
           <Header />
           <main className="flex-1">{children}</main>

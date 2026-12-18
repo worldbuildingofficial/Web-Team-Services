@@ -23,11 +23,22 @@ import {
 } from "@/lib/services";
 
 export const metadata: Metadata = {
-  title: `${COMPANY.name} | Software Development & Digital Solutions in Ongole`,
+  title: {
+    absolute:
+      "Web Team Services | Web Development, E-Commerce, Apps & SEO in Ongole",
+  },
   description:
-    "WEB TEAM SERVICES in Ongole, Andhra Pradesh, India builds custom software, mobile apps, corporate websites, digital marketing, SEO, and AI cinematic ads.",
+    "Web Team Services provides custom website development, e-commerce stores, mobile app building, WhatsApp integration, and SEO services in Ongole, Andhra Pradesh. Contact us at 9989173897.",
   alternates: {
     canonical: "/",
+  },
+  openGraph: {
+    title:
+      "Web Team Services | Web Development, E-Commerce, Apps & SEO in Ongole",
+    description:
+      "Web Team Services provides custom website development, e-commerce stores, mobile app building, WhatsApp integration, and SEO services in Ongole, Andhra Pradesh. Contact us at 9989173897.",
+    siteName: "Web Team Services",
+    url: "/",
   },
 };
 
@@ -51,7 +62,7 @@ export default function HomePage() {
 
             <Reveal delay={0.08} className="lg:col-span-6 order-1 lg:order-2 space-y-6">
               <div className="inline-flex items-center gap-2 rounded-full bg-[#EAF1FC] px-3.5 py-1.5 text-xs font-semibold tracking-[0.14em] text-[#3978DB] uppercase">
-                About WEB TEAM SERVICES
+                About Web Team Services
               </div>
 
               <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#101B35] leading-[1.15]">
@@ -60,14 +71,16 @@ export default function HomePage() {
 
               <div className="space-y-4 text-base text-[#4A5975] leading-relaxed">
                 <p>
-                  WEB TEAM SERVICES is a digital technology company providing
-                  software development, mobile application development, website
-                  development, digital marketing, SEO, and AI-powered
-                  advertising solutions.
+                  <strong>Web Team Services</strong> is a digital technology
+                  company in Ongole, Andhra Pradesh providing custom website
+                  development, e-commerce websites, mobile app building,
+                  WhatsApp integration, digital marketing, SEO services, and
+                  AI-powered advertising solutions.
                 </p>
                 <p>
                   We help businesses establish a strong digital presence and
-                  build solutions that support their growth.
+                  build scalable software solutions that support long-term
+                  growth.
                 </p>
               </div>
 
@@ -100,14 +113,15 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal className="max-w-2xl mb-14 space-y-3">
             <span className="inline-block text-xs font-bold uppercase tracking-[0.18em] text-[#3978DB]">
-              Services Overview
+              Web Team Services — Services Overview
             </span>
             <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#101B35]">
               OUR DIGITAL SOLUTIONS
             </h2>
             <p className="text-base text-[#4A5975] leading-relaxed">
-              Structured engineering, modern design, and targeted digital growth
-              tailored for modern organizations.
+              Structured website development, e-commerce stores, app building,
+              WhatsApp integration, and SEO services from Web Team Services in
+              Ongole.
             </p>
           </Reveal>
 
@@ -127,7 +141,7 @@ export default function HomePage() {
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal className="text-center max-w-2xl mx-auto mb-14 space-y-3">
             <span className="inline-block text-xs font-bold uppercase tracking-[0.18em] text-[#3978DB]">
-              Why Choose Us
+              Why Choose Web Team Services
             </span>
             <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#101B35]">
               YOUR TRUSTED DIGITAL TECHNOLOGY PARTNER
@@ -258,8 +272,15 @@ export default function HomePage() {
               HAVE A PROJECT IN MIND?
             </h2>
             <p className="text-base sm:text-lg text-slate-300 max-w-xl mx-auto leading-relaxed">
-              Let&apos;s discuss your idea and build a digital solution for your
-              business.
+              Let&apos;s discuss your idea with Web Team Services in Ongole and
+              build a digital solution for your business. Call{" "}
+              <a
+                href={COMPANY.phoneHref}
+                className="text-white underline underline-offset-4 hover:text-[#93C5FD]"
+              >
+                {COMPANY.phoneDisplay}
+              </a>{" "}
+              or message us on WhatsApp.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-3">
               <Link

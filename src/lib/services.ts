@@ -58,7 +58,7 @@ export const SERVICES: ServiceItem[] = [
     overviewDescription:
       "Modern Android and iOS applications with intuitive interfaces, scalable architecture, and reliable performance.",
     detailedSummary:
-      "From native mobile experiences to unified cross-platform applications, we design and build mobile products focused on speed, usability, and long-term maintainability.",
+      "From native mobile app building to unified cross-platform applications, Web Team Services designs and develops Android and iOS products focused on speed, usability, and long-term maintainability.",
     deliverables: [
       "Android application development",
       "iOS application development",
@@ -80,7 +80,7 @@ export const SERVICES: ServiceItem[] = [
     overviewDescription:
       "Professional, responsive, high-performance websites that strengthen your online presence and convert visitors into customers.",
     detailedSummary:
-      "We craft modern web platforms engineered for fast load speeds, responsive multi-device layouts, clean technical structure, and clear customer conversion pathways.",
+      "Web Team Services crafts responsive corporate websites, high-converting e-commerce stores, and custom web applications with built-in WhatsApp integration, fast load speeds, and clean technical structure.",
     deliverables: [
       "Business websites",
       "Corporate websites",

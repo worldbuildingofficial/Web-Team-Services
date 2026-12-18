@@ -56,6 +56,9 @@ export function HeroSection() {
             </div>
 
             <h1 className="hero-stagger font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight leading-[1.08] text-white">
+              <span className="block text-sm sm:text-base font-bold uppercase tracking-[0.2em] text-[#93C5FD] mb-3">
+                Web Team Services
+              </span>
               BUILDING THE{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#5B9BFF] via-[#93C5FD] to-white">
                 DIGITAL FUTURE
@@ -63,8 +66,8 @@ export function HeroSection() {
             </h1>
 
             <p className="hero-stagger font-display text-lg sm:text-xl font-medium text-slate-200 leading-relaxed">
-              Software Development, Mobile Applications, Website Development &amp;
-              Digital Marketing Solutions for Growing Businesses.
+              Website Development, E-Commerce Stores, Mobile App Building,
+              WhatsApp Integration &amp; SEO Services in Ongole, Andhra Pradesh.
             </p>
 
             <p className="hero-stagger text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl">

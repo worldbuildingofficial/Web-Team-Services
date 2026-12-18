@@ -14,16 +14,17 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-5">
-            <Link href="/" className="inline-block">
+            <Link href="/" className="inline-block" aria-label="Web Team Services Home">
               <Logo theme="dark" size="lg" />
             </Link>
             <p className="text-sm font-medium text-[#93C5FD]">
               {COMPANY.tagline}
             </p>
             <p className="text-sm text-slate-300 leading-relaxed max-w-sm">
-              {COMPANY.positioning} Software development, mobile applications,
-              websites, digital marketing, SEO, and AI cinematic advertising from{" "}
-              {COMPANY.location}.
+              <strong>Web Team Services</strong> ({COMPANY.alternateName}) delivers custom website
+              development, e-commerce websites, mobile app building, WhatsApp
+              integration, digital marketing, SEO services, and AI cinematic
+              ads in {COMPANY.location}.
             </p>
           </div>
 
@@ -77,7 +78,7 @@ export function Footer() {
             <div className="space-y-3 text-sm text-slate-300">
               <div className="flex items-start gap-3">
                 <MapPin className="w-4 h-4 text-[#5B9BFF] shrink-0 mt-0.5" aria-hidden="true" />
-                <span>{COMPANY.location}.</span>
+                <span>{COMPANY.fullAddress}</span>
               </div>
               <div className="flex items-center gap-3">
                 <Phone className="w-4 h-4 text-[#5B9BFF] shrink-0" aria-hidden="true" />

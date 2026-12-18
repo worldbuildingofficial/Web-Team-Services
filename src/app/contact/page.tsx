@@ -6,11 +6,18 @@ import { Reveal } from "@/components/motion/Reveal";
 import { COMPANY, buildWhatsAppUrl } from "@/lib/company";
 
 export const metadata: Metadata = {
-  title: "Contact Us — Start Your Digital Project",
+  title: "Contact Web Team Services — Ongole, Andhra Pradesh",
   description:
-    "Contact WEB TEAM SERVICES in Ongole, Andhra Pradesh, India (+91 7901394765) for Software Development, Mobile Apps, Websites, Digital Marketing, SEO, and AI Cinematic Ads.",
+    "Contact Web Team Services at 8/535, Revenue Ward No 6, Pandaripuram, Ongole, Prakasam, Andhra Pradesh 523001 or call +91-9989173897 for Website Development, E-Commerce, Mobile Apps, WhatsApp Integration & SEO.",
   alternates: {
     canonical: "/contact",
+  },
+  openGraph: {
+    title: "Contact Web Team Services | Ongole, Andhra Pradesh",
+    description:
+      "Reach Web Team Services in Pandaripuram, Ongole at +91-9989173897 for website development, e-commerce stores, app building, WhatsApp integration, and SEO services.",
+    siteName: "Web Team Services",
+    url: "/contact",
   },
 };
 
@@ -30,14 +37,15 @@ export default function ContactPage() {
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-5">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#93C5FD]">
-              Project Consultation
+              Web Team Services · Project Consultation
             </span>
             <h1 className="font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-white">
-              LET&apos;S TALK ABOUT YOUR PROJECT
+              CONTACT WEB TEAM SERVICES
             </h1>
             <p className="text-lg sm:text-xl text-slate-200 leading-relaxed">
-              Tell us what you are planning. Our team is ready to discuss your
-              digital requirements.
+              Tell us what you are planning. Our team in Ongole, Andhra Pradesh
+              is ready to discuss your website, e-commerce, app, WhatsApp
+              integration, or SEO requirements.
             </p>
           </div>
         </div>
@@ -83,10 +91,10 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#697791]">
-                        Location
+                        Office Address
                       </p>
-                      <p className="text-sm font-semibold text-[#101B35] mt-0.5">
-                        {COMPANY.location}.
+                      <p className="text-sm font-semibold text-[#101B35] mt-0.5 leading-relaxed">
+                        {COMPANY.fullAddress}
                       </p>
                     </div>
                   </div>
@@ -97,13 +105,21 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#697791]">
-                        Phone &amp; WhatsApp
+                        Telephone &amp; WhatsApp
                       </p>
                       <a
                         href={COMPANY.phoneHref}
-                        className="text-sm font-semibold text-[#101B35] hover:text-[#3978DB] transition-colors mt-0.5 inline-block"
+                        className="text-sm font-semibold text-[#101B35] hover:text-[#3978DB] transition-colors mt-0.5 block"
                       >
-                        {COMPANY.phoneDisplay}
+                        Phone: {COMPANY.phoneDisplay}
+                      </a>
+                      <a
+                        href={defaultWaUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs font-medium text-[#3978DB] hover:underline mt-0.5 inline-block"
+                      >
+                        WhatsApp: {COMPANY.whatsappDisplay}
                       </a>
                     </div>
                   </div>
@@ -132,18 +148,18 @@ export default function ContactPage() {
                 <div className="px-6 py-4 border-b border-[#E6ECF7] flex items-center justify-between">
                   <div>
                     <h3 className="font-display text-sm font-bold text-[#101B35]">
-                      Service Region Map
+                      Web Team Services Location Map
                     </h3>
                     <p className="text-xs text-[#697791]">
-                      {COMPANY.location}
+                      Pandaripuram, Ongole, Andhra Pradesh 523001
                     </p>
                   </div>
                   <MapPin className="w-4 h-4 text-[#3978DB]" aria-hidden="true" />
                 </div>
                 <div className="relative w-full h-64 bg-[#EAF1FC]">
                   <iframe
-                    title="Ongole, Andhra Pradesh, India Map"
-                    src="https://maps.google.com/maps?q=Ongole,%20Andhra%20Pradesh,%20India&t=&z=13&ie=UTF8&iwloc=&output=embed"
+                    title="Web Team Services — Pandaripuram, Ongole, Andhra Pradesh Map"
+                    src="https://maps.google.com/maps?q=8%2F535%2C%20Revenue%20Ward%20No%206%2C%20Pandaripuram%2C%20Ongole%2C%20Prakasam%2C%20Andhra%20Pradesh%20523001%2C%20India&t=&z=15&ie=UTF8&iwloc=&output=embed"
                     className="w-full h-full border-0"
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"

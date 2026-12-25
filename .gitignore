@@ -24,6 +24,9 @@
 .DS_Store
 *.pem
 /data
+/.hostinger-tmp
+/hostinger-out
+/hostinger-public_html.zip
 
 # debug
 npm-debug.log*
